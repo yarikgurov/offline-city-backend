@@ -1,0 +1,89 @@
+{"events":[
+  {"id":1,"shift":1,"title":"Сбой индикатора доверия","description":"Городской портал «Онлайн-город» перестал отвечать. Вы — системный аналитик. Первое, что бросается в глаза: счётчик доверия пользователей показывает NaN%. Восстановите шкалу, выбрав правильный фрагмент кода из трёх. От этого зависит, увидят ли горожане реальный статус системы.","type":"drag","fragments":[
+    {"id":"A","text":"trust = \"100\";","correct":false},
+    {"id":"B","text":"trust = Number(trustValue);","correct":true},
+    {"id":"C","text":"trust = trust + \"%\";","correct":false}
+  ],"clue":"invalid_key","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":2,"shift":2,"title":"Лишний лог","description":"Вы восстановили индикатор, но портал всё ещё нестабилен. В журнале ошибок — 5 записей. Четыре связаны с PWA и кэшем, одна — лишняя. Найдите её, чтобы отсеять ложный след.","type":"oddlog","logs":[
+    "Service Worker registration failed",
+    "Cache addAll timeout",
+    "Пользователь Иван сменил аватар",
+    "Manifest fetch 404",
+    "Fetch event handler error"
+  ],"oddIndex":2,"clue":"old_sw","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":3,"shift":3,"title":"Сбитая последовательность","description":"Лишний лог отброшен. Теперь ясно: проблема глубже. Сервер обрабатывает запросы в неправильном порядке. Расставьте 4 шага обработки запроса в верной последовательности, чтобы восстановить цепочку данных.","type":"timeline","fragments":[
+    {"id":1,"text":"Отправить запрос","order":1},
+    {"id":2,"text":"Получить ответ","order":2},
+    {"id":3,"text":"Сохранить в кэш","order":3},
+    {"id":4,"text":"Отобразить пользователю","order":4}
+  ],"clue":"manifest_fake","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":4,"shift":4,"title":"Сопоставление улик","description":"Цепочка восстановлена, но ошибки продолжаются. У вас есть три проблемы и три улики. Сопоставьте каждую проблему с соответствующей уликой, чтобы понять, какие компоненты затронуты.","type":"match","problems":[
+    {"id":"p1","text":"Ошибка 404","match":"m1"},
+    {"id":"p2","text":"Нет ответа от API","match":"m2"},
+    {"id":"p3","text":"Старый кэш","match":"m3"}
+  ],"matches":[
+    {"id":"m1","text":"manifest.json не найден"},
+    {"id":"m2","text":"Таймаут на сервере"},
+    {"id":"m3","text":"Дата модификации 2023 год"}
+  ],"clue":"sw_code","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":5,"shift":5,"title":"Взлом Service Worker","description":"Улики указывают на Service Worker — он повреждён. Введите команду восстановления из трёх частей: действие, цель и флаг. Ошибка в любой части отбросит вас назад.","type":"code","parts":[
+    {"label":"Действие","options":[
+      {"id":"A","text":"unregister","correct":false},
+      {"id":"B","text":"update","correct":false},
+      {"id":"C","text":"delete","correct":true}
+    ]},
+    {"label":"Цель","options":[
+      {"id":"D","text":"all caches","correct":false},
+      {"id":"E","text":"old cache","correct":true},
+      {"id":"F","text":"index.html","correct":false}
+    ]},
+    {"label":"Флаг","options":[
+      {"id":"G","text":"--force","correct":false},
+      {"id":"H","text":"--recursive","correct":false},
+      {"id":"I","text":"--safe","correct":true}
+    ]}
+  ],"correctCombo":["C","E","I"],"clue":"localstorage_leak","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":6,"shift":6,"title":"Ранжирование улик","description":"SW восстановлен, но данные пользователей всё ещё утекают. У вас 4 улики. Расставьте их по важности: от самого прямого доказательства сбоя до контекстной информации. Это определит направление финального расследования.","type":"rank","items":[
+    {"id":"r1","text":"Лог с ошибкой Cache corruption","rank":1},
+    {"id":"r2","text":"Жалоба пользователя","rank":2},
+    {"id":"r3","text":"Скриншот интерфейса","rank":3},
+    {"id":"r4","text":"Старая документация","rank":4}
+  ],"clue":"evil_domain","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":7,"shift":7,"title":"Шум в канале","description":"Вы сузили круг. Теперь в логах — сотни одинаковых записей. Среди них спрятаны три аномалии. Найдите их, чтобы выделить сигнал из шума.","type":"anomaly","logs":[
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[ERROR] Invalid token","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[WARN] Cache write timeout","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[DEBUG] Unknown key: null",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/",
+    "[INFO] Cache hit: /api/user/","[INFO] Cache hit: /api/user/"
+  ],"anomalies":["[ERROR] Invalid token","[WARN] Cache write timeout","[DEBUG] Unknown key: null"],"clue":"log_anomalies","trustPerFind":10},
+  
+  {"id":8,"shift":8,"title":"Отравленный ответ","description":"Аномалии указывают на подмену ответов API. Сервер иногда возвращает HTML вместо JSON. Выберите настоящий ответ, чтобы отсечь подделку.","type":"choice","responses":[
+    {"id":"A","text":"{\"status\":\"ok\",\"data\":[...]}","correct":true,"clue":"fake_api_response"},
+    {"id":"B","text":"<html><body>Gateway Timeout</body></html>","correct":false},
+    {"id":"C","text":"{\"error\":\"Service Unavailable\",\"retry\":true}","correct":false}
+  ],"trustCorrect":15,"trustWrong":-10},
+  
+  {"id":9,"shift":9,"title":"Человек-посредник","description":"Подмена ответов — признак MITM-атаки. Расставьте 4 фрагмента атаки в хронологическом порядке, чтобы восстановить картину взлома.","type":"timeline","fragments":[
+    {"id":1,"text":"Браузер отправляет запрос на https://city.ru/user","order":1},
+    {"id":2,"text":"Злоумышленник перехватывает и подменяет ответ","order":2},
+    {"id":3,"text":"Пользователь видит чужую страницу","order":3},
+    {"id":4,"text":"Service Worker сохраняет подменённые данные в кэш","order":4}
+  ],"clue":"mitm_attack_detected","trustCorrect":15,"trustWrong":-10},
+  
+  {"id":10,"shift":10,"title":"Финальный вердикт","description":"Все улики собраны. Картина ясна: старая PWA-библиотека с автообновлением подменила Service Worker, что позволило злоумышленнику перехватывать трафик. Выберите протокол для безопасной синхронизации кэша, чтобы навсегда закрыть уязвимость.","type":"quiz","choices":[
+    {"id":"A","text":"localStorage.setItem() — быстро, но синхронно","correct":false},
+    {"id":"B","text":"cache.put() с await — надёжно, но может зависнуть","correct":false},
+    {"id":"C","text":"IndexedDB с транзакциями — сложно, но атомарно","correct":true}
+  ],"clue":"protocol_choice","trustCorrect":15,"trustWrong":-10}
+]}

@@ -1,0 +1,22 @@
+{
+  "players": {},
+  "default": {
+    "shift": 1,
+    "trust": 100,
+    "actions": [
+      {
+        "shift": 1,
+        "eventId": 1,
+        "choiceId": "A",
+        "timestamp": "2026-05-27T19:04:46.187Z",
+        "description": "Призрачные данные → Очистить кэш CDN"
+      }
+    ],
+    "foundClues": [
+      "invalid_key"
+    ],
+    "completedEvents": [
+      1
+    ]
+  }
+}
